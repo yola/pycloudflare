@@ -1,29 +1,30 @@
 from copy import deepcopy
 from time import sleep
 
-from property_caching import (
-    cached_property, clear_property_cache, set_property_cache)
-from six import iteritems, itervalues
+from property_caching import cached_property, clear_property_cache, set_property_cache
 
 from pycloudflare.exceptions import AccountNotFound, SSLUnavailable
 from pycloudflare.services import (
-    CloudFlareHostService, CloudFlareService, cloudflare_paginated_results)
+    CloudFlareHostService,
+    CloudFlareService,
+    cloudflare_paginated_results,
+)
 from pycloudflare.utils import translate_errors
 
 
-class User(object):
+class User:
 
-    def __init__(self, email, api_key):
+    def __init__(self, *, email, api_key=None, api_token=None):
         self.email = email
-        self._service = self.get_service(api_key, email)
+        self._service = self.get_service(email=email, api_key=api_key, api_token=api_token)
 
     @classmethod
     def get_host_service(cls):
         return CloudFlareHostService()
 
     @classmethod
-    def get_service(cls, api_key, email):
-        return CloudFlareService(api_key, email)
+    def get_service(cls, *, email=None, api_key=None, api_token=None):
+        return CloudFlareService(email=email, api_key=api_key, api_token=api_token)
 
     @classmethod
     def get_or_create(cls, email, password, username=None, unique_id=None):
@@ -39,7 +40,7 @@ class User(object):
 
     @classmethod
     def create_from_host_api_response(cls, data):
-        user = User(data['cloudflare_email'], data['user_api_key'])
+        user = User(email=data['cloudflare_email'], api_key=data['user_api_key'])
         set_property_cache(user, '_host_api_data', data)
         return user
 
@@ -100,7 +101,7 @@ class User(object):
         return 'User<%s>' % self.email
 
 
-class Zone(object):
+class Zone:
 
     def __init__(self, user, data):
         self.user = user
@@ -130,7 +131,7 @@ class Zone(object):
         by_name = {}
         for record in self.iter_records():
             by_name.setdefault(record.name, []).append(record)
-        for value in itervalues(by_name):
+        for value in by_name.values():
             value.sort(key=lambda r: (r.type, r.content))
         return by_name
 
@@ -234,7 +235,7 @@ class Zone(object):
         return 'Zone<%s>' % self.name
 
 
-class ZoneSettings(object):
+class ZoneSettings:
     def __init__(self, zone):
         self.zone = zone
         self._service = zone._service
@@ -265,8 +266,7 @@ class ZoneSettings(object):
     def save(self):
         if not self._updates:
             return
-        items = [{'id': name, 'value': value}
-                 for name, value in iteritems(self._updates)]
+        items = [{'id': name, 'value': value} for name, value in self._updates.items()]
         self._service.set_zone_settings(self.zone.id, items)
         self._get_settings()
         self._updates = {}
@@ -278,7 +278,7 @@ class ZoneSettings(object):
         return 'ZoneSettings<%s>' % self.zone.name
 
 
-class PerZoneObject(object):
+class PerZoneObject:
     _data = ()
     _own_attrs = ('zone', '_service', '_data', '_saved_data')
 

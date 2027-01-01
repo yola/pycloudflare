@@ -1,4 +1,4 @@
-from mock import patch
+from unittest.mock import patch
 
 from pycloudflare.models import User, ZoneSettings
 from tests.models import FakedServiceTestCase

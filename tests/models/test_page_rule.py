@@ -1,7 +1,5 @@
 from copy import deepcopy
-
-from mock import patch
-from six import string_types
+from unittest.mock import patch
 
 from pycloudflare.models import PageRule, User
 from tests.models import FakedServiceTestCase
@@ -19,7 +17,7 @@ class TestCreatePageRule(FakedServiceTestCase):
         self.assertIsInstance(self.page_rule, PageRule)
 
     def test_has_id_attribute(self):
-        self.assertIsInstance(self.page_rule.id, string_types)
+        self.assertIsInstance(self.page_rule.id, str)
 
     def test_has_targets_attribute(self):
         self.assertEqual(self.page_rule.targets, [{

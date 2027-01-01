@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.0.0
+* Support API tokens.
+* Drop Python 2 support; remove `six` dependency.
+* Switch tests from nose to pytest.
+
 ## 4.1.0
 * Add `CloudFlareService.delete_custom_hostname_by_name()`.
 

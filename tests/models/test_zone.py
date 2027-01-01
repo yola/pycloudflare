@@ -1,6 +1,5 @@
-from mock import Mock
-from six import string_types
 from unittest import TestCase
+from unittest.mock import Mock
 
 from pycloudflare.exceptions import SSLUnavailable
 from pycloudflare.models import PageRule, Record, User, Zone
@@ -21,7 +20,7 @@ class TestCreateZone(FakedServiceTestCase):
         self.assertEqual(self.zone.name, 'example.net')
 
     def test_has_id(self):
-        self.assertIsInstance(self.zone.id, string_types)
+        self.assertIsInstance(self.zone.id, str)
 
     def test_has_name_servers(self):
         self.assertEqual(self.zone.name_servers,

@@ -60,11 +60,11 @@ Install development requirements::
 
 Tests can then be run by doing::
 
-    nosetests
+    pytest
 
 The integration tests require a host API key. They can be run with::
 
-    nosetests tests/test_integration.py
+    pytest tests/test_integration.py
 
 .. |Build Status| image:: https://travis-ci.org/yola/pycloudflare.svg?branch=master
    :target: https://travis-ci.org/yola/pycloudflare

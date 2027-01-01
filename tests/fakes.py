@@ -1,10 +1,8 @@
 from copy import deepcopy
 from uuid import uuid4
 
-from six import itervalues
 
-
-class FakeHostService(object):
+class FakeHostService:
     def __init__(self):
         self.users = {
             'foo@example.net': {
@@ -29,7 +27,7 @@ class FakeHostService(object):
     def user_lookup(self, email=None, unique_id=None):
         if email:
             return self.users[email].copy()
-        for user in itervalues(self.users):
+        for user in self.users.values():
             if unique_id == user.get('unique_id'):
                 return user.copy()
         raise Exception('Not Found')
@@ -48,8 +46,8 @@ class FakeHostService(object):
         return expected_response
 
 
-class FakeService(object):
-    def __init__(self, api_key, email):
+class FakeService:
+    def __init__(self, *, email, api_key=None, api_token=None):
         self.zones = {}
         self._add_zone('9a7806061c88ada191ed06f989cc3dac', 'example.com', True)
         self._add_zone('9a7806061c88ada191ed06f989cc3dbc', 'example.org', True)

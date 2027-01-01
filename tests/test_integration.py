@@ -30,8 +30,7 @@ def tearDownModule():
 
 
 def cf_service():
-    return CloudFlareService(email=TEST_USER['email'],
-                             api_key=TEST_USER['api_key'])
+    return CloudFlareService(email=TEST_USER['email'], api_key=TEST_USER['api_key'])
 
 
 class ZoneTest(TestCase):
