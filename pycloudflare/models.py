@@ -321,8 +321,7 @@ class PerZoneObject:
 
 class Record(PerZoneObject):
     def _save(self):
-        result = self._service.update_dns_record(self.zone.id, self.id,
-                                                 self._data)
+        result = self._service.update_dns_record(self.zone.id, self.id, self._data)
         if result['name'] != self._saved_data['name']:
             clear_property_cache(self.zone, 'records')
         return result
