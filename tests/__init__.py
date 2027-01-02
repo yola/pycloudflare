@@ -1,7 +1,7 @@
-from mock import patch
+from unittest.mock import patch
 
 
-class PatchMixin(object):
+class PatchMixin:
     def _patch(self, target, *args, **kwargs):
         if isinstance(target, str):
             patcher = patch(target, *args, **kwargs)

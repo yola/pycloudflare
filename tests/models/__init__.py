@@ -1,6 +1,6 @@
 from unittest import TestCase
+from unittest.mock import patch
 
-from mock import patch
 
 from tests.fakes import FakeHostService, FakeService
 

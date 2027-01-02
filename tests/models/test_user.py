@@ -2,7 +2,7 @@ from pycloudflare.models import User, Zone
 from tests.models import FakedServiceTestCase
 
 
-class UserAttributeTestsMixin(object):
+class UserAttributeTestsMixin:
     def test_sets_email_attribute(self):
         self.assertEqual(self.user.email, 'foo@example.net')
 

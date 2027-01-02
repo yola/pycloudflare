@@ -1,7 +1,5 @@
 from copy import deepcopy
-
-from mock import patch
-from six import string_types
+from unittest.mock import patch
 
 from pycloudflare.models import Record, User
 from tests.models import FakedServiceTestCase
@@ -18,7 +16,7 @@ class TestCreateRecord(FakedServiceTestCase):
         self.assertIsInstance(self.record, Record)
 
     def test_has_id_attribute(self):
-        self.assertIsInstance(self.record.id, string_types)
+        self.assertIsInstance(self.record.id, str)
 
     def test_has_type_attribute(self):
         self.assertEqual(self.record.type, 'A')

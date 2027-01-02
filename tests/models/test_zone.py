@@ -1,6 +1,5 @@
-from mock import Mock
-from six import string_types
 from unittest import TestCase
+from unittest.mock import Mock
 
 from pycloudflare.exceptions import SSLUnavailable
 from pycloudflare.models import PageRule, Record, User, Zone
@@ -21,7 +20,7 @@ class TestCreateZone(FakedServiceTestCase):
         self.assertEqual(self.zone.name, 'example.net')
 
     def test_has_id(self):
-        self.assertIsInstance(self.zone.id, string_types)
+        self.assertIsInstance(self.zone.id, str)
 
     def test_has_name_servers(self):
         self.assertEqual(self.zone.name_servers,
@@ -151,9 +150,8 @@ class TestGetSSLVerificationInfoForZoneWithError(FakedServiceTestCase):
 class TestPurgeZone(TestCase, PatchMixin):
 
     def setUp(self):
-        self.service_mock = self._patch(
-            'pycloudflare.models.CloudFlareService')
-        self.zone = Zone(User('email', 'api_key'), {'id': 'zone_id'})
+        self.service_mock = self._patch('pycloudflare.models.CloudFlareService')
+        self.zone = Zone(User(email='email', api_key='api_key'), {'id': 'zone_id'})
 
     def test_full_purge(self):
         self.zone.purge_cache()

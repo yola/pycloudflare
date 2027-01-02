@@ -1,8 +1,9 @@
+from urllib.parse import urlencode
+
 from demands import HTTPServiceClient, HTTPServiceError
 from demands.pagination import (
     PAGE_PARAM, PAGE_SIZE_PARAM, PAGE_SIZE, PAGINATION_TYPE, RESULTS_KEY,
     PaginatedResults, PaginationType)
-from six.moves.urllib.parse import urlencode
 
 from pycloudflare.config import get_config
 from pycloudflare.exceptions import AccountNotFound, CustomHostnameNotFound
@@ -21,23 +22,25 @@ _ADMINSTRATOR_ROLE_ID = '05784afa30c1afe1440e79d9351c7430'
 
 
 def cloudflare_paginated_results(fn, args=(), kwargs=None):
-    return PaginatedResults(fn, args=args, kwargs=kwargs,
-                            **CF_PAGINATION_OPTIONS)
+    return PaginatedResults(fn, args=args, kwargs=kwargs, **CF_PAGINATION_OPTIONS)
 
 
 class CloudFlareService(HTTPServiceClient):
 
-    def __init__(self, api_key, email):
-        headers = {
-            'X-Auth-Key': api_key,
-            'X-Auth-Email': email,
-        }
+    def __init__(self, *, email=None, api_key=None, api_token=None):
+        if api_token is None:
+            headers = {
+                'X-Auth-Key': api_key,
+                'X-Auth-Email': email,
+            }
+        else:
+            headers = {'Authorization': 'Bearer {}'.format(api_token)}
+
         url = 'https://api.cloudflare.com/client/v4/'
-        super(CloudFlareService, self).__init__(
-            url, headers=headers, send_as_json=True)
+        super().__init__(url, headers=headers, send_as_json=True)
 
     def post_send(self, response, **kwargs):
-        response = super(CloudFlareService, self).post_send(response, **kwargs)
+        response = super().post_send(response, **kwargs)
         return response.json()['result']
 
     def _get_paginated(self, base_url, page, per_page):
