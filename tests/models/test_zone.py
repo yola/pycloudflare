@@ -150,9 +150,8 @@ class TestGetSSLVerificationInfoForZoneWithError(FakedServiceTestCase):
 class TestPurgeZone(TestCase, PatchMixin):
 
     def setUp(self):
-        self.service_mock = self._patch(
-            'pycloudflare.models.CloudFlareService')
-        self.zone = Zone(User('email', 'api_key'), {'id': 'zone_id'})
+        self.service_mock = self._patch('pycloudflare.models.CloudFlareService')
+        self.zone = Zone(User(email='email', api_key='api_key'), {'id': 'zone_id'})
 
     def test_full_purge(self):
         self.zone.purge_cache()

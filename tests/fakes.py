@@ -164,7 +164,7 @@ class FakeService:
         return list(iter_zones())
 
     def get_zone_by_name(self, name):
-        for zone in itervalues(self.zones):
+        for zone in self.zones.values():
             if zone['name'] == name:
                 return self._clean_zone(zone)
         raise Exception('Not Found')
